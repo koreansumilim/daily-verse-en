@@ -7,12 +7,11 @@
 
    2) Overseas Christian printable slots — guide.slots
       (prayerPlanner / scriptureCards)
-      - Both slots are OFF right now: enabled: false / url: ''.
-        While off, the "For your quiet time" section shows quiet, non-clickable
-        placeholder cards ("Coming soon") when showPlaceholder is true.
-      - When a printable is ready, put its URL in `url` and set enabled: true
-        to turn that card into a link card.
-            url: 'https://...'
+      - prayerPlanner is ON: KJI Studio's "Pastel Minimal Christian Printable Pack 2027"
+        ($4.90 · Gumroad) — https://standby76.gumroad.com/l/pastel-minimal-christian-printable-pack-2027
+      - scriptureCards is hidden (enabled: false, showPlaceholder: false).
+      - To turn a slot into a link card, put its URL in `url` and set enabled: true.
+        While off, showPlaceholder: true shows a quiet, non-clickable "Coming soon" card.
       - title / description / badge / priceLabel / ctaLabel are all editable.
 
    3) This is a Christian devotional tool. No saju, no AI quiz banners and no
@@ -30,24 +29,24 @@ window.DAILY_GRACE_CONFIG = {
     lead: 'Simple printables to keep Scripture close through the week.',
     slots: {
       prayerPlanner: {
-        enabled: false,
-        showPlaceholder: true,
-        badge: 'Printable planner',
-        title: 'Prayer & Gratitude Planner',
-        description: 'A gentle weekly planner for prayers, gratitude, and answered-prayer notes — coming soon.',
-        placeholderNote: 'Coming soon',
-        priceLabel: '',
-        ctaLabel: 'View planner',
-        url: '',
+        enabled: true,
+        showPlaceholder: false,
+        badge: 'Printable pack',
+        title: 'Pastel Minimal Christian Printable Pack 2027',
+        description: '30-day prayer & gratitude planner (Letter/A4), 12 scripture cards, and 6 phone wallpapers (KJV & WEB).',
+        placeholderNote: '',
+        priceLabel: '$4.90',
+        ctaLabel: 'View on Gumroad',
+        url: 'https://standby76.gumroad.com/l/pastel-minimal-christian-printable-pack-2027',
         rel: 'noopener noreferrer'
       },
       scriptureCards: {
         enabled: false,
-        showPlaceholder: true,
+        showPlaceholder: false,
         badge: 'Printable cards',
         title: 'Scripture Memory Cards',
         description: 'Printable verse cards for your desk, mirror, or Bible cover — coming soon.',
-        placeholderNote: 'Coming soon',
+        placeholderNote: '',
         priceLabel: '',
         ctaLabel: 'View cards',
         url: '',

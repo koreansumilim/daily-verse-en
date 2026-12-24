@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Daily Grace Verse (daily-verse-en) — local Playwright verification
-  · static: files, SEO, OG, JSON-LD, FAQ parity, verbatim WEB source match, slots OFF, no ads, zero external resources
+  · static: files, SEO, OG, JSON-LD, FAQ parity, verbatim WEB source match, printable slot (prayerPlanner ON / scriptureCards hidden), no ads, zero external resources
   · flow: verse of the day determinism, 6 theme tabs, draw, copy, Scripture card PNG (story/square), journal save/restore/delete
   · responsive: desktop 1280, mobile 390/320, no horizontal scroll, 44px tap targets
 Run from the project root:
@@ -184,10 +184,18 @@ def static_checks():
     m_slots = re.search(r"guide:\s*\{.*$", config, flags=re.S).group(0)
     enabled_true = re.findall(r"enabled:\s*true", m_slots)
     urls = re.findall(r"url:\s*'([^']*)'", m_slots)
-    check("static.slots_off", "Both slots enabled:false with empty url",
-          not enabled_true and urls and all(u == "" for u in urls), f"true={enabled_true} urls={urls}")
-    check("static.slots_placeholder", "Both slots showPlaceholder:true",
-          len(re.findall(r"showPlaceholder:\s*true", m_slots)) == 2)
+    check("static.slots_on", "prayerPlanner enabled:true → Gumroad pack ($4.90) · scriptureCards hidden (enabled:false, url '')",
+          len(enabled_true) == 1 and urls == ["https://standby76.gumroad.com/l/pastel-minimal-christian-printable-pack-2027", ""],
+          f"true={enabled_true} urls={urls}")
+    check("static.slots_placeholder", "Both slots showPlaceholder:false (no 'Coming soon' cards)",
+          len(re.findall(r"showPlaceholder:\s*false", m_slots)) == 2)
+    check("static.slot_prayer_copy", "Pack title · $4.90 · View on Gumroad CTA · rel noopener noreferrer",
+          "title: 'Pastel Minimal Christian Printable Pack 2027'" in m_slots
+          and "priceLabel: '$4.90'" in m_slots and "ctaLabel: 'View on Gumroad'" in m_slots
+          and "rel: 'noopener noreferrer'" in m_slots)
+    check("static.guide_link_style", "Guide link card not default blue/underlined (color: inherit · text-decoration: none)",
+          re.search(r"\.guide-card\.is-link\s*\{[^}]*color:\s*inherit[^}]*text-decoration:\s*none", styles) is not None
+          and ".guide-card.is-link:visited" in styles)
     check("static.no_ad_slots", "No ad/affiliate/saju banner code",
           "affiliate" not in re.sub(r"/\*.*?\*/", "", config.split("window.DAILY_GRACE_CONFIG")[1], flags=re.S)
           and "coupang" not in (index + config + app).lower()
@@ -416,13 +424,18 @@ def runtime_checks(data):
                   page.evaluate("Object.keys(JSON.parse(localStorage.getItem('dailygrace.en.v1.journal') || '{}')).length") == 0)
 
             gc = page.locator(".guide-card")
-            check("run.guide_slots", "2 printable slots — both non-clickable 'Coming soon' cards",
-                  gc.count() == 2 and page.locator(".guide-card.is-placeholder").count() == 2
-                  and page.locator(".guide-card.is-link").count() == 0)
-            check("run.guide_text", "'Coming soon' + planner/cards titles",
-                  "COMING SOON" in page.text_content("#guideGrid").upper() and "Prayer & Gratitude Planner" in page.text_content("#guideGrid")
-                  and "Scripture Memory Cards" in page.text_content("#guideGrid"))
-            check("run.guide_no_link", "No external product links in guide section", page.locator("#guideGrid a").count() == 0)
+            check("run.guide_slots", "1 printable link card (prayerPlanner) · 0 'Coming soon' placeholders (scriptureCards hidden)",
+                  gc.count() == 1 and page.locator(".guide-card.is-link").count() == 1
+                  and page.locator(".guide-card.is-placeholder").count() == 0)
+            gtext = page.text_content("#guideGrid")
+            check("run.guide_text", "Pack title · $4.90 · View on Gumroad (no Coming soon / Scripture Memory Cards)",
+                  "Pastel Minimal Christian Printable Pack 2027" in gtext and "$4.90" in gtext and "View on Gumroad" in gtext
+                  and "COMING SOON" not in gtext.upper() and "Scripture Memory Cards" not in gtext)
+            gh = page.inner_html("#guideGrid")
+            check("run.guide_link", "Gumroad link · target=_blank · rel=noopener noreferrer",
+                  'href="https://standby76.gumroad.com/l/pastel-minimal-christian-printable-pack-2027"' in gh
+                  and 'target="_blank"' in gh and 'rel="noopener noreferrer"' in gh
+                  and page.locator("#guideGrid a").count() == 1)
 
             check("run.faq_items", "FAQ 7 items rendered", page.locator(".faq-item").count() == 7)
             page.click(".faq-item:first-child summary")

@@ -14,7 +14,7 @@ A quiet, free Christian devotional web tool. Pick a theme, draw one Scripture ve
 | `styles.css` | Blush ivory · dusty blue · soft linen pastel journal theme (system fonts only, zero external requests) |
 | `app.js` | Verse draw · reflection/prayer · copy · Canvas Scripture card PNG (story/square) · localStorage journal |
 | `verses.js` | **37 curated verses** (WEB, verified) + 6 topics + one-line reflection & prayer prompt |
-| `config.js` | `siteUrl` · `storagePrefix` · overseas Christian printable slots (`prayerPlanner`, `scriptureCards`) — **both `enabled:false`** |
+| `config.js` | `siteUrl` · `storagePrefix` · overseas Christian printable slots (`prayerPlanner` **enabled:true** → KJI Studio Gumroad pack $4.90 · `scriptureCards` hidden, `showPlaceholder:false`) |
 | `a2hs.js` | Shared "Add to Home Screen" module (byte-identical to `projects/shared/a2hs.js`, md5 `c6d26157…`) |
 | `manifest.webmanifest` · `icons/` | PWA manifest + 192 / 512 / apple-touch icons |
 | `favicon.svg` · `favicon.png` | Dusty-blue book + sparkle mark |
@@ -36,6 +36,7 @@ A quiet, free Christian devotional web tool. Pick a theme, draw one Scripture ve
 - **Copy** — verse + reference (WEB) + reflection + prayer in one tap.
 - **Private Gratitude & Prayer Journal** — dated entries auto-saved after a 260 ms debounce (`localStorage` key `dailygrace.en.v1.journal`); saved-entry list with preview, load and delete; back-to-today. No server, no account.
 - **Add to Home Screen** — one small button in the footer (`a2hs.js`).
+- **Printable pack link (KJI Studio)** — the "For your quiet time" section links to the *Pastel Minimal Christian Printable Pack 2027* ($4.90 USD, Gumroad): 30-day prayer & gratitude planner (Letter/A4), 12 scripture cards and 6 phone wallpapers (KJV & WEB).
 - **No ads** — no ad banners, no affiliate slots, no saju or quiz links anywhere.
 
 ## Scripture accuracy verification (2026-12-24)
@@ -54,22 +55,15 @@ A quiet, free Christian devotional web tool. Pick a theme, draw one Scripture ve
 | Evening Rest | 7 | Psalm 4:8, Psalm 121:3-4, Psalm 91:1-2, Psalm 131:2 |
 | **Total** | **37** | |
 
-## Printable slots — `config.js` `guide.slots` (both coming soon)
+## Printable slots — `config.js` `guide.slots` (prayerPlanner ON · scriptureCards hidden)
 
-When an overseas Christian printable is ready, put its URL in `url` and set `enabled: true`. While off, the "For your quiet time" section shows quiet, non-clickable placeholder cards.
+| Slot | Status | Product | Price | Link |
+| --- | --- | --- | --- | --- |
+| `prayerPlanner` | `enabled: true` · `showPlaceholder: false` | Pastel Minimal Christian Printable Pack 2027 (KJI Studio) | $4.90 | https://standby76.gumroad.com/l/pastel-minimal-christian-printable-pack-2027 |
+| `scriptureCards` | `enabled: false` · `showPlaceholder: false` (hidden) | — | — | — |
 
-```js
-guide: {
-  slots: {
-    prayerPlanner:  { enabled: false, url: '', title: 'Prayer & Gratitude Planner', ... },
-    scriptureCards: { enabled: false, url: '', title: 'Scripture Memory Cards', ... }
-  }
-}
-```
-
-- `prayerPlanner` → Prayer & Gratitude Planner printable slot
-- `scriptureCards` → Scripture Memory Cards printable slot
-- `showPlaceholder: false` hides that card entirely. No affiliate or ad slots exist.
+- The link card opens in a new tab with `rel="noopener noreferrer"` and CTA 「View on Gumroad →」.
+- Turn another slot on by putting its URL in `url` and setting `enabled: true`; `showPlaceholder: true` shows a non-clickable "Coming soon" card while off. No affiliate or ad slots exist.
 
 ## Verification
 
@@ -77,7 +71,7 @@ guide: {
 python3 tests/verify.py   # → tests/report.json (exit 0 when everything passes)
 ```
 
-Covers static checks (files, SEO, JSON-LD FAQ parity, verbatim verse source match, slots OFF, no ads, zero external resources) + Playwright flows (theme tabs, draw, copy, both PNG card sizes and real dimensions, journal save/restore/delete, a2hs, FAQ) + responsive layouts (1280 / 390 / 320).
+Covers static checks (files, SEO, JSON-LD FAQ parity, verbatim verse source match, printable slot state — prayerPlanner ON / scriptureCards hidden, no ads, zero external resources) + Playwright flows (theme tabs, draw, copy, both PNG card sizes and real dimensions, journal save/restore/delete, printable link card, a2hs, FAQ) + responsive layouts (1280 / 390 / 320). 2026-12-25 기준 **108/108 통과**.
 
 ## Run locally
 

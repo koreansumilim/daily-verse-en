@@ -213,7 +213,8 @@ button { cursor: pointer; }
 .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .guide-card { display: flex; flex-direction: column; gap: 7px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; min-height: 146px; }
 .guide-card.is-placeholder { border-style: dashed; background: rgba(255, 251, 248, .68); }
-.guide-card.is-link { text-decoration: none; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.guide-card.is-link { color: inherit; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.guide-card.is-link:visited { color: inherit; }
 .guide-card.is-link:hover { transform: translateY(-2px); border-color: var(--blue-soft); box-shadow: var(--shadow); }
 .guide-badge { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); background: var(--blue-pale); border-radius: 999px; padding: 4px 10px; }
 .guide-title { margin: 2px 0 0; font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.3; }
